@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Digital Atelier | AI-Powered CV Builder</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&amp;family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface": "#131314",
+              "surface-container-high": "#2a2a2b",
+              "tertiary-fixed": "#e4e1e6",
+              "primary-fixed": "#d8e2ff",
+              "on-primary-fixed": "#001a42",
+              "outline-variant": "#424754",
+              "on-surface": "#e5e2e3",
+              "surface-container-highest": "#353436",
+              "on-secondary-fixed-variant": "#6900b3",
+              "on-primary": "#002e6a",
+              "error": "#ffb4ab",
+              "background": "#131314",
+              "surface-container-lowest": "#0e0e0f",
+              "surface-bright": "#3a393a",
+              "tertiary-fixed-dim": "#c8c5ca",
+              "outline": "#8c909f",
+              "on-primary-container": "#00285d",
+              "inverse-primary": "#005ac2",
+              "on-background": "#e5e2e3",
+              "on-secondary-container": "#d6a9ff",
+              "surface-container-low": "#1c1b1c",
+              "on-tertiary-fixed": "#1b1b1e",
+              "inverse-surface": "#e5e2e3",
+              "surface-container": "#201f20",
+              "secondary-fixed-dim": "#ddb7ff",
+              "tertiary-container": "#929094",
+              "on-tertiary-fixed-variant": "#47464a",
+              "on-primary-fixed-variant": "#004395",
+              "surface-tint": "#adc6ff",
+              "error-container": "#93000a",
+              "inverse-on-surface": "#313031",
+              "on-error-container": "#ffdad6",
+              "on-secondary-fixed": "#2c0051",
+              "secondary-container": "#6f00be",
+              "primary-container": "#4d8eff",
+              "surface-variant": "#353436",
+              "tertiary": "#c8c5ca",
+              "on-tertiary-container": "#2a292d",
+              "primary-fixed-dim": "#adc6ff",
+              "on-secondary": "#490080",
+              "on-tertiary": "#303033",
+              "on-error": "#690005",
+              "secondary": "#ddb7ff",
+              "primary": "#adc6ff",
+              "on-surface-variant": "#c2c6d6",
+              "surface-dim": "#131314",
+              "secondary-fixed": "#f0dbff"
+            },
+            fontFamily: {
+              "headline": ["Montserrat", "Plus Jakarta Sans"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #0e0e0f;
+            color: #e5e2e3;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        .text-gradient {
+            background: linear-gradient(to right, #adc6ff, #ddb7ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .bg-gradient-primary {
+            background: linear-gradient(135deg, #005ac2 0%, #6f00be 100%);
+        }
+        .glass-panel {
+            background: rgba(53, 52, 54, 0.4);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(66, 71, 84, 0.3);
+        }
+        .hero-glow {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(173, 198, 255, 0.15) 0%, transparent 70%);
+            z-index: -1;
+        }
+    </style>
+</head>
+<body class="bg-surface-container-lowest">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-surface-container-lowest/80 backdrop-blur-xl border-b border-outline-variant/20 flex justify-between items-center px-8 h-16 w-full max-w-none">
+<div class="text-xl font-bold tracking-tighter text-white Montserrat flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+            Digital Atelier
+        </div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-primary font-semibold border-b-2 border-primary-500 pb-1 text-sm tracking-widest uppercase Inter" href="#">Features</a>
+<a class="text-secondary-text hover:text-white transition-colors text-sm tracking-widest uppercase Inter hover:bg-white/5 px-3 py-1 rounded-lg" href="#">Templates</a>
+<a class="text-secondary-text hover:text-white transition-colors text-sm tracking-widest uppercase Inter hover:bg-white/5 px-3 py-1 rounded-lg" href="#">Pricing</a>
+<a class="text-secondary-text hover:text-white transition-colors text-sm tracking-widest uppercase Inter hover:bg-white/5 px-3 py-1 rounded-lg" href="#">About</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="bg-gradient-primary px-6 py-2 rounded-full text-sm font-semibold text-white active:scale-95 transition-transform">
+                Get Started
+            </button>
+</div>
+</nav>
+<main class="pt-32">
+<!-- Hero Section -->
+<section class="max-w-7xl mx-auto px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-32 relative">
+<div class="hero-glow -top-20 -left-20"></div>
+<div class="flex flex-col gap-6">
+<span class="text-primary text-xs font-medium tracking-[0.2em] uppercase">The Future of Employment</span>
+<h1 class="text-5xl lg:text-7xl font-bold tracking-tight Montserrat leading-[1.1]">
+                    Build Professional <span class="text-gradient">Resumes</span> with AI
+                </h1>
+<p class="text-lg text-outline leading-relaxed max-w-lg font-body">
+                    Create ATS-optimized resumes in minutes with intelligent AI assistance. Our digital atelier curates your career highlights into executive-grade documents.
+                </p>
+<div class="flex items-center gap-4 mt-4">
+<button class="bg-primary text-on-primary-container px-8 py-4 rounded-full font-bold flex items-center gap-2 hover:opacity-90 transition-all active:scale-95">
+                        Start Building Free
+                        <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+<button class="px-8 py-4 rounded-full font-semibold border border-outline-variant/30 hover:bg-white/5 transition-all">
+                        View Templates
+                    </button>
+</div>
+</div>
+<div class="relative">
+<div class="absolute -inset-4 bg-gradient-to-r from-primary/20 to-secondary/20 blur-3xl rounded-full"></div>
+<div class="relative glass-panel rounded-2xl overflow-hidden shadow-2xl border border-outline-variant/20">
+<img alt="Premium 3D AI Resume Builder Dashboard Mockup" class="w-full h-auto opacity-90" data-alt="Modern dark mode CV builder dashboard interface" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqQN2qA8ub2rzJUp38Mp0Yqyo3ZSivM8DJK2tNuJJzB9HG0UC27d9sYclLKBWmVpKvc9km5xgddZ01QzF3ek5gasoX6B9a7Ye3IKXgKt3kree-exFI7j-LHz4vIrWk4GV8588ux4JArsokeWHPjEbSg5hCHZaeel7DMmnhdalLB5EvzYptPE0RrYwOJ_h8m3CfHwH-_fEpBxxlXcKPQTqZwT9ovVPUTcPrMFjrbheVlFe_XHolxa04wrs5d9dcxEVzDiuRXZQvLwM"/>
+<!-- Overlay AI Elements -->
+<div class="absolute bottom-6 left-6 right-6 p-4 bg-surface-container-highest/90 backdrop-blur-md rounded-xl border border-white/10 flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-gradient-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-sm" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+<div class="flex-1">
+<div class="h-2 w-32 bg-primary/20 rounded-full mb-2 relative overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-r from-primary to-secondary animate-pulse"></div>
+</div>
+<p class="text-[10px] text-outline uppercase tracking-wider">AI is refining your experience section...</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Social Proof -->
+<section class="py-12 border-y border-outline-variant/10 bg-surface-container-lowest mb-32">
+<div class="max-w-7xl mx-auto px-8">
+<p class="text-center text-outline text-xs tracking-widest uppercase mb-10">Trusted by students and developers from</p>
+<div class="flex flex-wrap justify-center items-center gap-12 md:gap-24 opacity-40 grayscale">
+<img alt="Google" class="h-6" data-alt="Google company logo gray placeholder" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBSAafrMbZne-IFo65Shj5VTjLpcCae5OW98G6AiNQrmPiV72VhJQOW25-OtLFEH7iiHRHzn13Ey5W9j4uqG77F5iDpFuF7caPiIJGwVO-79aSNQKsUB9VMEb4Cmr-yzSzVF74V3d-Fn3LCv24d8M37MD1pS7_IBFlKT7Y-tkS4VyE-wOtq88pSRNOh3f7ooF9sRJp2Cr-F8IUAlw3Mi4BDVsobGTJxotNdKAhVVqz91fDQyHfwotcy_ZEpcF2tlBipBzDK0WKQP5M"/>
+<img alt="Meta" class="h-6" data-alt="Meta company logo gray placeholder" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA1n4NT-UKM-3P9kYfFXFEHa95E4qBZCOlr02HQ_tdrzHGrGRI-InoqhSrtzuTyLMxnZ2fvWcYwBnfQLtVCWyaQgfOnwxygcbEejIQ-UBUhwGVstzZU5a59OPD0lvUk56ZVsGwLSkTfNJpvPnw9dg7KA6PARHYrj5XomOJYSyqCIbcQFv5bCsleFSobAtaWImySuU01oeEoiosvS3qHp2u-YHXCk79GrTJwXy8zcF-qHEsNUpJj1_LqtX7m0-D4EJAvqScL9GeKtA4"/>
+<img alt="Microsoft" class="h-6" data-alt="Microsoft company logo gray placeholder" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCUGYTLvmp3-92HRzTzcW4nJXgtdzgUUNV2n6wudgSWEUnw6oPkVHHhL_L2WOiVq9XstTVv2VdzYfZ7O48vdBtHKgmpZVYQZMGHSjjmEHKr9c6VLsCcDUygItG2I-Ow02D0of4eBNk4tWURsnn6RStMrbxGUzOG2TeXRTp89qJ9Z3Y5I58ZNtqlXY0T-BSZnk8rIMZCj8mNHjRD2BEVduebV3zyRVwGQ8UaC6Y0zEMANqNG_SNvNYaD_RFwm0ySSxE4oms3HqBUIBg"/>
+<img alt="Amazon" class="h-6" data-alt="Amazon company logo gray placeholder" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWBCC_gkdlGYcmn-JWrj5yxqRGMSWBXVS46TmmfbkBUDaqI9lqQEwd4cqENLC-To--ucQHjsIbzzIuxCVb6AB_E-06q1NIO9OE-Iv6jVbZHJ70Plw-nFxm6UnmtqdtbfrS_izlF1x4TNK4JTdG1JKNNnB1uEBU7QPT5Tvzcw1fOoW5kAG2qSXrvVPtWc2pTOM3S4jsCWXSUpsboBuik3vhNsZl3mN4fW9jS1ncxl_OiRwQJuDNcQYXqnkgU5WGP7tpsN-oTMpXjuU"/>
+<img alt="Netflix" class="h-6" data-alt="Netflix company logo gray placeholder" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDRt-5CustSZDLxtBrQiDkOR9RfJRuXAAO5Sv0niPGparXyz6HbmQDlgysC-ai0Tp8cvdb8wHViH8yH2EQsK-X5CchGcUF9hHiqFK80kDa2rOFIA78pjy1TU9XTAnmyWtPbz3G2-d7nDSpFVHtpEgfHBHYUUTILavCjLm_N9jzF4-uP0keydK85fomf9FsVC3VnYuHTXw1usMLat_MaCZNQ0Mj0QKSk1CSxIsNw7Db3uRuYRHsCbPxIjo2n5PhMxwaAnY8D2qDmuxc"/>
+</div>
+</div>
+</section>
+<!-- Features Section -->
+<section class="max-w-7xl mx-auto px-8 mb-32">
+<div class="mb-16">
+<h2 class="text-3xl font-bold Montserrat mb-4">Crafted with Precision</h2>
+<div class="h-1 w-20 bg-gradient-primary rounded-full"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Feature 1 -->
+<div class="group p-8 rounded-2xl bg-surface-container-low border border-outline-variant/10 hover:border-primary/30 transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(0,0,0,0.4)]">
+<div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-6 text-primary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined">psychology</span>
+</div>
+<h3 class="text-lg font-semibold Montserrat mb-3">AI Content Generation</h3>
+<p class="text-sm text-outline leading-relaxed">Stop staring at blank pages. Our AI suggests impactful bullet points based on your job title.</p>
+</div>
+<!-- Feature 2 -->
+<div class="group p-8 rounded-2xl bg-surface-container-low border border-outline-variant/10 hover:border-primary/30 transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(0,0,0,0.4)]">
+<div class="w-12 h-12 rounded-xl bg-secondary/10 flex items-center justify-center mb-6 text-secondary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined">visibility</span>
+</div>
+<h3 class="text-lg font-semibold Montserrat mb-3">Real-time Preview</h3>
+<p class="text-sm text-outline leading-relaxed">See changes instantly as you type. Professional formatting is applied in real-time on our paper-like canvas.</p>
+</div>
+<!-- Feature 3 -->
+<div class="group p-8 rounded-2xl bg-surface-container-low border border-outline-variant/10 hover:border-primary/30 transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(0,0,0,0.4)]">
+<div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-6 text-primary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined">verified_user</span>
+</div>
+<h3 class="text-lg font-semibold Montserrat mb-3">ATS Optimization</h3>
+<p class="text-sm text-outline leading-relaxed">Pass the digital gatekeepers. Our templates are architected to be 100% readable by hiring algorithms.</p>
+</div>
+<!-- Feature 4 -->
+<div class="group p-8 rounded-2xl bg-surface-container-low border border-outline-variant/10 hover:border-primary/30 transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(0,0,0,0.4)]">
+<div class="w-12 h-12 rounded-xl bg-secondary/10 flex items-center justify-center mb-6 text-secondary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined">file_download</span>
+</div>
+<h3 class="text-lg font-semibold Montserrat mb-3">Instant DOCX Export</h3>
+<p class="text-sm text-outline leading-relaxed">Download your polished resume in professional PDF or editable DOCX formats with one click.</p>
+</div>
+</div>
+</section>
+<!-- How It Works -->
+<section class="max-w-7xl mx-auto px-8 mb-48">
+<div class="text-center mb-20">
+<h2 class="text-4xl font-bold Montserrat mb-4">The Atelier Process</h2>
+<p class="text-outline">From basic info to executive resume in three steps.</p>
+</div>
+<div class="relative flex flex-col md:flex-row justify-between items-center gap-16">
+<!-- Connecting Line -->
+<div class="hidden md:block absolute top-1/2 left-0 w-full h-px bg-gradient-to-r from-transparent via-outline-variant/30 to-transparent -z-10"></div>
+<!-- Step 1 -->
+<div class="flex flex-col items-center text-center max-w-[280px]">
+<div class="w-16 h-16 rounded-full bg-surface-container-high border-2 border-primary flex items-center justify-center mb-8 relative bg-surface">
+<span class="text-xl font-bold text-primary">01</span>
+<div class="absolute -bottom-2 w-4 h-4 bg-primary blur-md"></div>
+</div>
+<h4 class="text-lg font-semibold mb-3 Montserrat">Input Details</h4>
+<p class="text-sm text-outline">Import your LinkedIn profile or enter your basic career history manually.</p>
+</div>
+<!-- Step 2 -->
+<div class="flex flex-col items-center text-center max-w-[280px]">
+<div class="w-16 h-16 rounded-full bg-surface-container-high border-2 border-secondary flex items-center justify-center mb-8 relative bg-surface">
+<span class="text-xl font-bold text-secondary">02</span>
+<div class="absolute -bottom-2 w-4 h-4 bg-secondary blur-md"></div>
+</div>
+<h4 class="text-lg font-semibold mb-3 Montserrat">AI Enhancement</h4>
+<p class="text-sm text-outline">Let the AI polish your grammar and optimize for industry-specific keywords.</p>
+</div>
+<!-- Step 3 -->
+<div class="flex flex-col items-center text-center max-w-[280px]">
+<div class="w-16 h-16 rounded-full bg-surface-container-high border-2 border-primary flex items-center justify-center mb-8 relative bg-surface">
+<span class="text-xl font-bold text-primary">03</span>
+<div class="absolute -bottom-2 w-4 h-4 bg-primary blur-md"></div>
+</div>
+<h4 class="text-lg font-semibold mb-3 Montserrat">Select &amp; Export</h4>
+<p class="text-sm text-outline">Choose from dozens of premium templates and download your new career identity.</p>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="max-w-5xl mx-auto px-8 mb-32">
+<div class="relative p-12 md:p-24 rounded-[2.5rem] overflow-hidden text-center glass-panel border border-outline-variant/30">
+<div class="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-primary/10 via-transparent to-secondary/10 pointer-events-none"></div>
+<div class="relative z-10">
+<h2 class="text-4xl md:text-5xl font-bold Montserrat mb-8 leading-tight">Ready to Elevate Your <br/><span class="text-gradient">Professional Identity?</span></h2>
+<p class="text-outline text-lg max-w-2xl mx-auto mb-12">
+                        Join 50,000+ professionals who have secured interviews at top-tier companies using Digital Atelier.
+                    </p>
+<div class="flex flex-col sm:flex-row items-center justify-center gap-6">
+<button class="w-full sm:w-auto px-10 py-5 rounded-full bg-gradient-primary text-white font-bold text-lg hover:shadow-[0_0_30px_rgba(59,130,246,0.4)] transition-all active:scale-95">
+                            Create My Resume Now
+                        </button>
+<button class="w-full sm:w-auto px-10 py-5 rounded-full bg-white/5 border border-outline-variant/40 font-semibold hover:bg-white/10 transition-all">
+                            Talk to Career Expert
+                        </button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest py-20 border-t border-outline-variant/10">
+<div class="max-w-7xl mx-auto px-8">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-20">
+<div class="col-span-1 md:col-span-1">
+<div class="text-xl font-bold tracking-tighter text-white Montserrat flex items-center gap-2 mb-6">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+                        Digital Atelier
+                    </div>
+<p class="text-sm text-outline leading-relaxed">
+                        The world's most sophisticated AI-powered resume builder for modern professionals.
+                    </p>
+</div>
+<div>
+<h5 class="text-sm font-bold Montserrat uppercase tracking-widest text-white mb-6">Product</h5>
+<ul class="flex flex-col gap-4 text-sm text-outline">
+<li><a class="hover:text-primary transition-colors" href="#">AI Builder</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Templates</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">ATS Scanner</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Pricing</a></li>
+</ul>
+</div>
+<div>
+<h5 class="text-sm font-bold Montserrat uppercase tracking-widest text-white mb-6">Company</h5>
+<ul class="flex flex-col gap-4 text-sm text-outline">
+<li><a class="hover:text-primary transition-colors" href="#">About Us</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Careers</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Blog</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Contact</a></li>
+</ul>
+</div>
+<div>
+<h5 class="text-sm font-bold Montserrat uppercase tracking-widest text-white mb-6">Legal</h5>
+<ul class="flex flex-col gap-4 text-sm text-outline">
+<li><a class="hover:text-primary transition-colors" href="#">Privacy Policy</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Terms of Service</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Cookie Policy</a></li>
+</ul>
+</div>
+</div>
+<div class="pt-8 border-t border-outline-variant/10 flex flex-col md:flex-row justify-between items-center gap-6">
+<p class="text-xs text-outline/50">© 2024 Digital Atelier. Crafted for the ambitious.</p>
+<div class="flex items-center gap-6">
+<a class="text-outline/50 hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">public</span>
+</a>
+<a class="text-outline/50 hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">alternate_email</span>
+</a>
+</div>
+</div>
+</div>
+</footer>
+</body></html>

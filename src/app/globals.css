@@ -1,0 +1,74 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-surface-container-lowest text-on-surface;
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+  }
+}
+
+@layer components {
+  .text-gradient {
+    background: linear-gradient(to right, #adc6ff, #ddb7ff);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .bg-gradient-primary {
+    background: linear-gradient(135deg, #005ac2 0%, #6f00be 100%);
+  }
+  .glass-panel {
+    background: rgba(53, 52, 54, 0.4);
+    backdrop-filter: blur(20px);
+    border-top: 1px solid rgba(66, 71, 84, 0.3);
+  }
+  .hero-glow {
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(173, 198, 255, 0.15) 0%, transparent 70%);
+    z-index: -1;
+  }
+
+  .cv-rich-preview ul {
+    list-style: disc;
+    margin: 0.25rem 0;
+    padding-left: 1.25rem;
+  }
+
+  .cv-rich-preview ol {
+    list-style: decimal;
+    margin: 0.25rem 0;
+    padding-left: 1.25rem;
+  }
+
+  .cv-rich-preview li {
+    margin: 0.125rem 0;
+  }
+
+  .cv-rich-preview blockquote {
+    border-left: 2px solid #9ca3af;
+    margin: 0.25rem 0;
+    padding-left: 0.625rem;
+    color: #4b5563;
+  }
+
+  .cv-rich-preview a {
+    color: #2563eb;
+    text-decoration: underline;
+  }
+
+  .cv-rich-preview pre {
+    white-space: pre-wrap;
+    background: #f3f4f6;
+    border: 1px solid #e5e7eb;
+    border-radius: 4px;
+    padding: 0.375rem 0.5rem;
+  }
+}
